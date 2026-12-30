@@ -87,6 +87,10 @@ if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
 var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.video;f.title=a.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
 f.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0';
 var d=document.createElement('div');d.style.cssText=a.style.cssText;d.appendChild(f);a.replaceWith(d);f.focus();});});
+addEventListener('message',function(e){
+if(e.origin!=='https://tally.so'||String(e.data).indexOf('Tally.FormSubmitted')<0)return;
+var f=document.querySelector('iframe[src*="tally.so"]'),p=document.createElement('p');if(!f)return;
+p.textContent="Thanks for writing. I'll be in touch.";p.setAttribute('role','status');p.tabIndex=-1;p.style.cssText="margin:0;font:800 28px/1.2 'Inter Tight',Inter,sans-serif;outline:0";f.replaceWith(p);p.focus();});
 </script>
 </body>
 </html>
